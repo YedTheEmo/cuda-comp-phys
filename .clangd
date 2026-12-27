@@ -1,0 +1,11 @@
+CompileFlags:
+  CompilationDatabase: build
+  Remove:
+    - -forward-unknown-to-host-compiler
+    - -arch=*
+    - -gencode*
+    - --generate-code*
+    - -ccbin*
+    - -Xcompiler*
+    - --diag_suppress*
+    - --expt-*

@@ -1,0 +1,22 @@
+BasedOnStyle: LLVM
+ColumnLimit: 80
+SeparateDefinitionBlocks: Always
+FixNamespaceComments: true
+ShortNamespaceLines: 0
+CompactNamespaces: false
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+ReflowComments: true
+BreakStringLiterals: false
+SortUsingDeclarations: false
+IncludeBlocks: Regroup
+SortIncludes: CaseSensitive
+IncludeCategories:
+  - Regex: '^"'
+    Priority: 1
+  - Regex: '^<(cuda[^>/]*|curand[^>/]*|cublas[^>/]*|cufft[^>/]*|cusparse[^>/]*|cusolver[^>/]*|thrust/|cub/)'
+    Priority: 2
+  - Regex: '^<'
+    Priority: 3
