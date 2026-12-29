@@ -1,6 +1,7 @@
 param(
   [switch]$Clean,
-  [switch]$Run
+  [switch]$Run,
+  [string]$Target = "ising-sim"
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,6 +24,6 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 if ($Run) {
-  $Exe = Join-Path $BuildDir "tools\ising-sim\ising-sim.exe"
+  $Exe = Join-Path $BuildDir "tools\$Target\$Target.exe"
   & $Exe
 }
