@@ -3,7 +3,7 @@
 This repository contains independent physics solvers, each providing its own CUDA kernels to solve Computational Physics problems.
 
 ## Implemented Solvers
-
+### Lattice Monte Carlo (2D Ising Model)
 <p align="center">
   <img src="resources/media/lattice_problem.png" 
        alt="2D Ising Model" 
@@ -22,12 +22,48 @@ Mathematically, this is solved through the sequential use of the following mathe
 3. Thermodynamic Observables (per-state `E`, `|M|`)
 4. Monte Carlo Estimation & Variance (`⟨O⟩`, `SE`, `C_V`, `χ`)
 
+### Symplectic N-Body
+<p align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="resources/media/nbody_solar_inner.png"
+             alt="Inner Solar System (N-Body)"
+             width="288"><br>
+        <strong>Inner Solar System (N-Body)</strong>
+      </td>
+      <td align="center">
+        <img src="resources/media/nbody_figure8.png"
+             alt="3-Body Chenciner-Montgomery Figure 8 (N-Body)"
+             width="288"><br>
+        <strong>3-Body Chenciner-Montgomery Figure 8 (N-Body)</strong>
+      </td>
+    </tr>
+  </table>
+</p>
+
+Both Figures above are simulated static visualizations of an Inner Solar System and a 3-Body Chenciner-Montgomery figure-eight orbit respectively.
+
+With regards to the Inner Solar System simulation, all 4 planets start lined up along +x (y = 0, z = 0) with tangential velocity equal to `sqrt(G/r)` (purely circular). No real datetime or epoch (e.g., J2000) were used. No astronomical reference frame, literally just a flat x-y plane. It is accurate only as a physical toy model: orbital periods, semi-major axes, and planet-to-Sun mass ratios match reality; but everything else falls short.
+
+With regards to the 3-body figure-eight. It is specifically a rare periodic solution of the 3-body problem, which is the Chenciner-Montgomery figure-eight orbit. An elaborated paper can be read [here](https://perso.imcce.fr/alain-chenciner/huit.pdf).
+
+As of current, this engine cannot be used to model Molecular Dynamics because of its reliance on Newtonian Gravity amongst others implied by the aforementioned. However, architecturally, it can be built upon, it just needs an additional force kernel to accommodate short-range potentials.
+
+Mathematically, this is solved through the use of the following mathematical formulations:
+1. Newton's Second Law & Newtonian Gravitation (softened pairwise acceleration `𝐚ᵢ`)
+2. Conservative Force, Energy & Hamiltonian (`K`, `U`, `H = K + U`)
+3. Velocity Verlet (symplectic kick–drift–kick) & Fourth-Order Runge–Kutta (RK4)
+4. Absolute/Relative Error & Floating-Point Error Analysis (`FP32` vs. `FP64`)
+
 ## Build
 Requires Windows, CUDA Toolkit 12.x+, MSVC Build Tools 2022, CMake 3.24+, and Ninja. `CMakeLists.txt` currently targets `sm_89` and `scripts/build.ps1` hardcodes the VS 2022 Build Tools `vcvars64.bat` path (correct this as per your machine specifics).
 
 Run the build script `build.ps1` in `scripts/`
 
-Additionally it provides `-Run` and `-Clean` which respectively runs `ising-sim.exe` immediately post-build and deletes pre-existing build artifacts before building.
+Additionally it provides `-Run` and `-Clean` which respectively runs `ising-sim.exe` (by default) immediately post-build and deletes pre-existing build artifacts before building.
+
+`-Target` allows switching the target tooling to execute. The following is also supported: `nbody-sim`.
 
 ## Next Problems to Solve
 
@@ -36,7 +72,7 @@ The following is an unordered list of planned solvers to eventually be implement
 - Eulerian Fluid Solver (2D/3D Navier–Stokes)
 - Quantum Split-Step FFT Simulator
 - FDTD Electromagnetic + PIC Simulator
-- Symplectic N-Body & MD Engine
+- Symplectic MD Engine (An extension of the existing N-Body Engine)
 - Dense Linear Algebra & Quadrature Lab
 - Nonlinear FEM Solver
 - Langevin & Fokker–Planck Simulator
