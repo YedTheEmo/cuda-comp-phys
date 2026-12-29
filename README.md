@@ -23,8 +23,8 @@ Mathematically, this is solved through the sequential use of the following mathe
 4. Monte Carlo Estimation & Variance (`⟨O⟩`, `SE`, `C_V`, `χ`)
 
 ### Symplectic N-Body
-<p align="center">
-  <table>
+<div align="center">
+  <table align="center">
     <tr>
       <td align="center">
         <img src="resources/media/nbody_solar_inner.png"
@@ -40,7 +40,7 @@ Mathematically, this is solved through the sequential use of the following mathe
       </td>
     </tr>
   </table>
-</p>
+</div>
 
 Both Figures above are simulated static visualizations of an Inner Solar System and a 3-Body Chenciner-Montgomery figure-eight orbit respectively.
 
