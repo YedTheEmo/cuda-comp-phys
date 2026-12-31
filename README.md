@@ -56,6 +56,47 @@ Mathematically, this is solved through the use of the following mathematical for
 3. Velocity Verlet (symplectic kick–drift–kick) & Fourth-Order Runge–Kutta (RK4)
 4. Absolute/Relative Error & Floating-Point Error Analysis (`FP32` vs. `FP64`)
 
+### Quantum Split-Step FFT Simulator 
+<div align="center">
+  <table align="center">
+    <tr>
+      <td align="center">
+        <img src="resources/media/quantum_free.png"
+             alt="Free quantum wavepacket propagation"
+             width="288"><br>
+        <strong>Free Wavepacket Propagation</strong>
+      </td>
+      <td align="center">
+        <img src="resources/media/quantum_tunneling.png"
+             alt="Quantum reflection and transmission through a potential barrier"
+             width="288"><br>
+        <strong>Quantum Tunneling</strong>
+      </td>
+    </tr>
+  </table>
+</div>
+
+Both figures above are static visualizations of simulated free wavepacket propagation and quantum tunneling, respectively.
+
+The figures are space-time heatmaps representing the probability density of a quantum state over a spatial domain ranging from -20 to +20 along the x-axis, and time along the y-axis from top to bottom. The color mapping is as follows:
+
+1. Black: Zero or negligible probability density
+2. Dark Blue: Low probability density
+3. Cyan: High probability density
+4. White: Maximum probability density
+5. Gray: Barrier overlay (not a probability density)
+
+Both simulations use a Gaussian wavepacket as the initial quantum state centered at centered at (8, 0), and are advanced through time using Strang Splitting solved through sequential domain transforms from space to fourier via Fast Fourier and Inverse Fast Fourier Transforms. 
+
+Mathematically, this is solved through the use of the following mathematical formulations:
+
+1. Gaussian Wavepacket & Complex Probability Amplitude (`ψ`)
+2. Time-Dependent Schrödinger Equation & Quantum Time-Evolution Operator (`Ĥ = T̂ + V̂`)
+3. Discrete Fourier Transform & Inverse Discrete Fourier Transform (FFT & IFFT)
+4. Strang Splitting (half-step potential, full-step kinetic, half-step potential)
+5. Born Rule & Wavefunction Normalization (`|ψ|²`)
+6. Quantum Expectation Value & Variance (`⟨x⟩`, `⟨p⟩`, `σₓ`, `σₖ`, `⟨T⟩`, `⟨V⟩`)
+
 ## Build
 Requires Windows, CUDA Toolkit 12.x+, MSVC Build Tools 2022, CMake 3.24+, and Ninja. `CMakeLists.txt` currently targets `sm_89` and `scripts/build.ps1` hardcodes the VS 2022 Build Tools `vcvars64.bat` path (correct this as per your machine specifics).
 
@@ -63,14 +104,13 @@ Run the build script `build.ps1` in `scripts/`
 
 Additionally it provides `-Run` and `-Clean` which respectively runs `ising-sim.exe` (by default) immediately post-build and deletes pre-existing build artifacts before building.
 
-`-Target` allows switching the target tooling to execute. The following is also supported: `nbody-sim`.
+`-Target` allows switching the target tooling to execute. The following is also supported: `nbody-sim` and `quantum-sim`
 
 ## Next Problems to Solve
 
 The following is an unordered list of planned solvers to eventually be implemented in this repository.
 
 - Eulerian Fluid Solver (2D/3D Navier–Stokes)
-- Quantum Split-Step FFT Simulator
 - FDTD Electromagnetic + PIC Simulator
 - Symplectic MD Engine (An extension of the existing N-Body Engine)
 - Dense Linear Algebra & Quadrature Lab
